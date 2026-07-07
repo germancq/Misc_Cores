@@ -26,8 +26,6 @@ module uart_fifo #(
     output rx_active,
     output tx_active,
     input read_byte,
-    output [2:0] estado_rx,
-    output [2:0] estado_tx,
     output [7:0] debug_data_tx,
     output [7:0] debug_byte_rx,
     output debug_pop_tx
@@ -49,14 +47,12 @@ module uart_fifo #(
       .rx(rx),
       .tx(tx),
       .tx_start(start_tx),
-      .byte_tx(data_tx),
-      .byte_rx(byte_rx),
+      .tx_byte(data_tx),
+      .rx_byte(byte_rx),
       .rx_active(rx_active),
       .tx_active(tx_active),
       .tx_done(),
-      .rx_done(rx_done),
-      .estado_rx(estado_rx),
-      .estado_tx(estado_tx)
+      .rx_done(rx_done)
   );
 
 
