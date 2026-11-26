@@ -90,13 +90,10 @@ module mod_memory_module #(
 
   logic [31:0] i;
   always_ff @(posedge clk) begin
-    if (reset_values == 1) begin
-      $readmemh(FILE_MEM, memory_);
-    end
     if (we == 1) begin
       for (i = 0; i < (DATA_WIDTH >> 3); i++) begin
         if (sel[i] == 1) begin
-          memory_[addr][i+:8] <= din[i+:8];  //[i+:8] == [(i+7):0]
+          memory_[addr][(i<<3)+:8] <= din[(i<<3)+:8];  //[i+:8] == [(i+7):0]
         end
       end
     end else begin
